@@ -1,0 +1,10 @@
+node_modules
+.next
+.env*.local
+.env
+.vercel
+# generados desde paginas/
+public/v1.html
+public/v2.html
+public/v3.html
+public/registro.js

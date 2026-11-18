@@ -1,0 +1,541 @@
+<title>Mystic Club Registro v3</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap">
+<style>
+/* Layout: logo oficial al centro sobre el patrón de pétalos · hero en dos columnas con tarjeta de vidrio · formulario de vidrio sobre el patrón · soporte en la composición de la pieza de atención al cliente */
+:root {
+  --ink: #161615;          /* carbón */
+  --ink-2: #1f1f1d;
+  --cream: #f5e6d0;        /* crema del logo */
+  --cream-2: #e2d5c1;
+  --text: #d8cfc1;
+  --dim: #a0978a;
+  --line: rgba(245, 230, 208, 0.2);
+  --glass: rgba(245, 230, 208, 0.06);
+  --glass-2: rgba(245, 230, 208, 0.11);
+  --shine: rgba(255, 255, 255, 0.13);
+  --err: #e8907f;
+  --font: "Outfit", "Segoe UI", system-ui, sans-serif;
+  --pat: url("img/patron-mystic.webp");
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; background: var(--ink); }
+body { margin: 0; background: var(--ink); color: var(--text); font: 300 1.05rem/1.65 var(--font); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+.gut { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { width: min(1120px, 100%); margin: 0 auto; }
+main, header, footer { position: relative; z-index: 1; }
+
+/* ===== patrón (el PNG transparente se usa como máscara y se pinta en crema) ===== */
+.pat { position: absolute; pointer-events: none; background: var(--cream);
+  -webkit-mask-image: var(--pat); mask-image: var(--pat);
+  -webkit-mask-size: 760px auto; mask-size: 760px auto;
+  -webkit-mask-repeat: repeat; mask-repeat: repeat; }
+.fade { position: absolute; inset: 0; pointer-events: none; }
+
+/* fondo global: patrón muy tenue + luz cálida, para que el vidrio tenga qué difuminar */
+.backdrop { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.backdrop .pat { inset: -10%; opacity: .07; }
+.glow { position: absolute; border-radius: 50%; filter: blur(110px); }
+.g1 { width: 50vw; height: 50vw; left: -16vw; top: -12vh; background: #c9a77f; opacity: .16; animation: drift 28s ease-in-out infinite alternate; }
+.g2 { width: 44vw; height: 44vw; right: -14vw; top: 40vh; background: var(--cream); opacity: .08; animation: drift 32s ease-in-out infinite alternate-reverse; }
+.g3 { width: 46vw; height: 46vw; left: 24vw; bottom: -26vh; background: #6d4f33; opacity: .32; animation: drift 36s ease-in-out infinite alternate; }
+@keyframes drift { to { transform: translate3d(5vw, -4vh, 0) scale(1.1); } }
+
+/* ===== vidrio ===== */
+.glass {
+  background: linear-gradient(150deg, var(--glass-2), var(--glass) 60%);
+  border: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: inset 0 1px 0 var(--shine), 0 30px 70px -34px rgba(0,0,0,.9);
+}
+
+/* ===== cabecera ===== */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; padding-block: 12px; }
+.top .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 10px 10px 22px; border-radius: 999px; }
+.top .mark { display: block; height: 26px; width: auto; }
+.top nav { display: flex; align-items: center; gap: 22px; font-size: .92rem; }
+.top nav a { text-decoration: none; color: var(--cream-2); }
+.top nav a:not(.btn):hover { color: var(--cream); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--ink); }
+
+.btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font: 600 .95rem var(--font); letter-spacing: .03em; text-transform: uppercase; text-decoration: none;
+  padding: 13px 24px; border-radius: 14px; border: 1px solid var(--cream); color: var(--cream); background: none; cursor: pointer;
+  transition: background .25s, color .25s, transform .25s, box-shadow .25s; }
+.btn:hover { transform: translateY(-2px); background: rgba(245,230,208,.1); }
+.btn.p { background: var(--cream); color: var(--ink); box-shadow: 0 12px 32px -14px rgba(245,230,208,.5); }
+.btn.p:hover { box-shadow: 0 18px 40px -14px rgba(245,230,208,.6); }
+.btn.p::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.6) 50%, transparent 65%); transform: translateX(-120%); transition: transform .8s; }
+.btn.p:hover::after { transform: translateX(120%); }
+.btn.sm { padding: 10px 18px; font-size: .82rem; border-radius: 999px; }
+
+/* ===== hero ===== */
+.hero { position: relative; padding-block: clamp(40px, 7vw, 84px) clamp(48px, 7vw, 88px); overflow: hidden; }
+.hero .pat { inset: 0; opacity: .22;
+  -webkit-mask-image: var(--pat), radial-gradient(ellipse 60% 70% at 50% 30%, #000 10%, transparent 75%);
+  mask-image: var(--pat), radial-gradient(ellipse 60% 70% at 50% 30%, #000 10%, transparent 75%);
+  -webkit-mask-size: 760px auto, 100% 100%; mask-size: 760px auto, 100% 100%;
+  -webkit-mask-repeat: repeat, no-repeat; mask-repeat: repeat, no-repeat;
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+  animation: patshift 60s linear infinite; }
+@keyframes patshift { to { -webkit-mask-position: 760px 380px, 0 0; mask-position: 760px 380px, 0 0; } }
+.hero .logo { display: block; width: min(440px, 78vw); height: auto; margin: 0 auto; position: relative; filter: drop-shadow(0 10px 40px rgba(0,0,0,.6)); }
+.hero .grid2 { position: relative; display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(28px, 5vw, 56px); align-items: center; margin-top: clamp(48px, 7vw, 84px); }
+.eyebrow { font-size: .82rem; letter-spacing: .42em; text-transform: uppercase; color: var(--cream-2); font-weight: 400; }
+.hero h1 { font-weight: 700; color: var(--cream); font-size: clamp(3rem, 8vw, 5.6rem); line-height: .95; letter-spacing: -0.01em; margin-top: 14px; text-wrap: balance; }
+.hero .lead { margin-top: 18px; font-size: clamp(1.08rem, 1.8vw, 1.3rem); color: var(--text); max-width: 34rem; text-wrap: pretty; }
+.hero .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+.steps { border-radius: 26px; padding: 28px; display: grid; gap: 4px; }
+.steps h2 { font-size: .82rem; letter-spacing: .32em; text-transform: uppercase; font-weight: 500; color: var(--cream-2); margin-bottom: 10px; }
+.step { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; padding-block: 14px; }
+.step + .step { border-top: 1px solid var(--line); }
+.step .ic { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); background: var(--glass); color: var(--cream); }
+.step h3 { font-size: 1.05rem; font-weight: 600; color: var(--cream); letter-spacing: .01em; }
+.step p { font-size: .93rem; color: var(--dim); }
+
+/* ===== beneficios / condiciones ===== */
+.sec { padding-block: clamp(48px, 7vw, 88px); }
+.sec-head { display: grid; gap: 10px; margin-bottom: 28px; }
+.sec-head h2 { font-size: clamp(2rem, 4.4vw, 3rem); font-weight: 700; color: var(--cream); line-height: 1.05; text-wrap: balance; }
+.perks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.perk { border-radius: 20px; padding: 28px 24px; text-align: center; display: grid; justify-items: center; gap: 4px; }
+.perk .ic { color: var(--cream); margin-bottom: 8px; }
+.perk h3 { font-size: 1rem; font-weight: 600; text-transform: uppercase; letter-spacing: .03em; color: var(--cream); }
+.rule { display: block; width: 34px; height: 2px; background: var(--cream); margin: 10px auto 12px; opacity: .85; }
+.perk p { font-size: .95rem; color: var(--text); }
+.terms { margin-top: 16px; border-radius: 20px; padding: 24px 28px; display: grid; grid-template-columns: auto 1fr; gap: 8px 36px; }
+.terms h3 { font-size: .8rem; letter-spacing: .32em; text-transform: uppercase; font-weight: 500; color: var(--cream-2); padding-top: 4px; }
+.terms ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: .97rem; }
+.terms li::marker { color: var(--cream); }
+
+/* ===== formulario ===== */
+.form-zone { position: relative; }
+.form-zone .pat { inset: 6% 0 auto; height: 88%; opacity: .16;
+  -webkit-mask-image: var(--pat), linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  mask-image: var(--pat), linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  -webkit-mask-size: 640px auto, 100% 100%; mask-size: 640px auto, 100% 100%;
+  -webkit-mask-repeat: repeat, no-repeat; mask-repeat: repeat, no-repeat;
+  -webkit-mask-composite: source-in; mask-composite: intersect; }
+.form { position: relative; border-radius: 30px; padding: clamp(24px, 5vw, 52px); display: grid; gap: 38px; }
+.form-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px; }
+.form-head h2 { font-size: clamp(2rem, 4.4vw, 3rem); font-weight: 700; color: var(--cream); line-height: 1; margin-top: 10px; }
+.req { font-size: .88rem; color: var(--dim); }
+.req b, .lbl b { color: var(--cream); font-weight: 500; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 22px; }
+legend { padding: 0 0 12px; margin-bottom: 20px; width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 1px solid var(--line); font-size: 1.15rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--cream); }
+legend small { font-size: .74rem; font-weight: 400; letter-spacing: .3em; color: var(--dim); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px; }
+.field { display: grid; gap: 7px; align-content: start; min-width: 0; }
+.wide { grid-column: 1 / -1; }
+.lbl { font-size: .92rem; font-weight: 500; color: var(--cream-2); }
+.hint { font-size: .84rem; color: var(--dim); }
+input:not([type=radio]):not([type=checkbox]):not([type=file]), select {
+  width: 100%; font: inherit; font-size: 1rem; color: var(--cream); background: rgba(22,22,21,.5);
+  border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; outline: none;
+  transition: border-color .2s, box-shadow .2s, background .2s; }
+input::placeholder { color: rgba(245,230,208,.36); }
+input:focus, select:focus { border-color: var(--cream); background: rgba(22,22,21,.7); box-shadow: 0 0 0 3px rgba(245,230,208,.13); }
+input.bad, select.bad { border-color: var(--err); }
+select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--cream) 50%), linear-gradient(135deg, var(--cream) 50%, transparent 50%); background-position: calc(100% - 20px) 55%, calc(100% - 14px) 55%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 40px; }
+select option { background: var(--ink-2); color: var(--cream); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { position: relative; }
+.chip input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.chip span { display: inline-block; padding: 9px 16px; border-radius: 999px; font-size: .94rem; border: 1px solid var(--line); background: var(--glass); transition: background .2s, color .2s, border-color .2s; }
+.chip:hover span { border-color: rgba(245,230,208,.5); }
+.chip input:checked + span { background: var(--cream); color: var(--ink); border-color: var(--cream); font-weight: 500; }
+.chip input:focus-visible + span { outline: 2px solid var(--cream); outline-offset: 2px; }
+.chips.bad .chip span { border-color: rgba(232,144,127,.6); }
+.drops { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.drop { position: relative; border-radius: 18px; padding: 24px 14px; display: grid; justify-items: center; gap: 4px; text-align: center; border: 1.5px dashed var(--line); background: var(--glass); cursor: pointer; transition: border-color .2s, background .2s; }
+.drop:hover, .drop:focus-within { border-color: var(--cream); }
+.drop input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.drop .ic { color: var(--cream); margin-bottom: 6px; }
+.drop .t { font-size: .95rem; font-weight: 500; color: var(--cream-2); }
+.drop .m { font-size: .8rem; color: var(--dim); word-break: break-all; }
+.drop.on { border-style: solid; border-color: var(--cream); background: rgba(245,230,208,.12); }
+.drop.bad { border-color: var(--err); }
+.consent { display: flex; gap: 12px; align-items: flex-start; font-size: .96rem; cursor: pointer; }
+.consent input { width: 19px; height: 19px; margin: 4px 0 0; accent-color: var(--cream); flex: none; }
+.consent a { color: var(--cream); text-underline-offset: 4px; }
+.submit { width: 100%; padding: 18px; font-size: 1.05rem; }
+.msg { font-size: .95rem; color: var(--err); min-height: 1.4em; text-align: center; }
+.tag { display: flex; justify-content: center; align-items: center; gap: 8px; font-size: .8rem; letter-spacing: .06em; color: var(--dim); }
+.tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #e3b341; box-shadow: 0 0 10px #e3b341; }
+
+.done { position: relative; overflow: hidden; border-radius: 30px; padding: clamp(48px, 8vw, 88px) 24px; display: grid; justify-items: center; text-align: center; gap: 14px; }
+.done .pat { inset: 0; opacity: .12; }
+.done > *:not(.pat) { position: relative; }
+.done .seal { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; background: var(--cream); color: var(--ink); }
+.done h2 { font-size: clamp(2rem, 4.6vw, 3.2rem); font-weight: 700; color: var(--cream); line-height: 1.05; }
+.done p { max-width: 460px; }
+.done .small { font-size: .88rem; color: var(--dim); }
+
+/* ===== soporte (composición de la pieza de atención al cliente) ===== */
+.support { position: relative; overflow: hidden; padding-block: clamp(64px, 9vw, 110px); }
+.support .pat { left: 0; bottom: 0; width: 62%; height: 100%; opacity: .55;
+  -webkit-mask-image: var(--pat), linear-gradient(to top right, #000 32%, transparent 58%);
+  mask-image: var(--pat), linear-gradient(to top right, #000 32%, transparent 58%);
+  -webkit-mask-size: 700px auto, 100% 100%; mask-size: 700px auto, 100% 100%;
+  -webkit-mask-repeat: repeat, no-repeat; mask-repeat: repeat, no-repeat;
+  -webkit-mask-position: 0 100%, 0 0; mask-position: 0 100%, 0 0;
+  -webkit-mask-composite: source-in; mask-composite: intersect; }
+.support .wrap { position: relative; display: grid; grid-template-columns: .85fr 1.25fr; gap: clamp(28px, 5vw, 56px); align-items: start; }
+.support h2 { font-size: clamp(2.6rem, 6vw, 4.2rem); font-weight: 700; color: var(--cream); line-height: 1; margin-top: 18px; }
+.support .who { font-size: 1.6rem; font-weight: 300; color: var(--cream); letter-spacing: .02em; margin-top: 6px; }
+.support .intro { margin-top: 22px; color: var(--text); max-width: 24rem; }
+.sup-lead { color: var(--text); margin-bottom: 16px; }
+.sup { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.sup .c { border-radius: 16px; padding: 24px 18px; display: grid; justify-items: center; text-align: center; align-content: start; gap: 2px; min-width: 0; }
+.sup .c.wide { grid-column: 1 / -1; }
+.sup .ic { color: var(--cream); margin-bottom: 6px; }
+.sup h3 { font-size: 1rem; font-weight: 600; text-transform: uppercase; letter-spacing: .02em; color: var(--cream); }
+.sup .v { color: var(--cream); font-weight: 500; overflow-wrap: anywhere; }
+.sup .v.big { font-size: 1.5rem; }
+.sup .s { font-size: .86rem; color: var(--dim); }
+.sup a.c { text-decoration: none; transition: transform .25s, border-color .25s; }
+.sup a.c:hover { transform: translateY(-3px); border-color: rgba(245,230,208,.45); }
+.hours { display: grid; grid-template-columns: 1fr 1fr; width: 100%; margin-top: 2px; }
+.hours div { display: grid; gap: 2px; padding-inline: 10px; }
+.hours div + div { border-left: 1px solid var(--line); }
+.copy { font: inherit; font-size: .8rem; color: var(--cream-2); background: none; border: 0; padding: 0; margin-top: 6px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.help-bar { grid-column: 1 / -1; display: block; text-align: center; background: var(--cream); color: var(--ink); border-radius: 14px; padding: 16px; font-weight: 600; text-transform: uppercase; letter-spacing: .02em; text-decoration: none; transition: transform .25s; }
+.help-bar:hover { transform: translateY(-2px); }
+
+footer { border-top: 1px solid rgba(245,230,208,.1); padding-block: 32px 40px; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; font-size: .86rem; color: var(--dim); }
+footer img { height: 54px; width: auto; display: block; }
+
+@keyframes rise { from { opacity: .001; transform: translateY(20px); } }
+.hero .logo { animation: rise 1.1s cubic-bezier(.2,.7,.2,1) both; }
+.hero .grid2 > * { animation: rise 1.1s cubic-bezier(.2,.7,.2,1) both; }
+.hero .grid2 > *:nth-child(2) { animation-delay: .2s; }
+
+@media (max-width: 900px) {
+  .hero .grid2, .support .wrap { grid-template-columns: 1fr; }
+  .perks, .drops { grid-template-columns: 1fr; }
+  .terms { grid-template-columns: 1fr; }
+  .top nav a:not(.btn) { display: none; }
+  .support .pat { width: 100%; height: 60%; top: auto; }
+}
+@media (max-width: 600px) {
+  .grid, .sup { grid-template-columns: 1fr; }
+  .hours { grid-template-columns: 1fr; gap: 10px; }
+  .hours div + div { border-left: 0; border-top: 1px solid var(--line); padding-top: 10px; }
+  .top .bar { padding-left: 16px; }
+  .top .mark { height: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+
+<div class="backdrop" aria-hidden="true"><span class="pat"></span><span class="glow g1"></span><span class="glow g2"></span><span class="glow g3"></span></div>
+
+<header class="top gut">
+  <div class="wrap glass bar">
+    <a href="#inicio" aria-label="Mystic Italy, inicio"><img class="mark" src="img/logo-mystic-italy-mark.webp" alt="Mystic Italy" width="800" height="134"></a>
+    <nav aria-label="Principal">
+      <a href="#beneficios">Beneficios</a>
+      <a href="#soporte">Soporte</a>
+      <a class="btn p sm" href="#registro">Registrar compra</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero gut">
+    <span class="pat" aria-hidden="true"></span>
+    <div class="wrap">
+      <img class="logo" src="img/logo-mystic-italy.webp" alt="Mystic Italy · lujo redefinido" width="1000" height="381">
+      <div class="grid2">
+        <div>
+          <p class="eyebrow">Registro de compra</p>
+          <h1>MYSTIC CLUB</h1>
+          <p class="lead">Gracias por elegir Mystic Italy. Registre su compra y forme parte de nuestro grupo de clientes preferentes. Tenga a mano su factura.</p>
+          <div class="cta">
+            <a class="btn p" href="#registro">Registrar mi compra</a>
+            <a class="btn" href="#beneficios">Ver beneficios</a>
+          </div>
+        </div>
+        <aside class="glass steps" aria-label="Cómo funciona">
+          <h2>En tres pasos</h2>
+          <div class="step"><span class="ic" data-icon="user"></span><div><h3>Sus datos</h3><p>Nombre, contacto y cómo prefiere que le atendamos.</p></div></div>
+          <div class="step"><span class="ic" data-icon="bag"></span><div><h3>Su compra</h3><p>Tienda, productos y línea Mystic Italy.</p></div></div>
+          <div class="step"><span class="ic" data-icon="receipt"></span><div><h3>Su factura</h3><p>Una foto o PDF. Hasta tres si compró por separado.</p></div></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec gut" id="beneficios" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">Beneficios del club</p><h2>Respaldo desde el primer día.</h2></div>
+      <div class="perks">
+        <article class="glass perk"><span class="ic" data-icon="receipt"></span><h3>Compra registrada</h3><span class="rule"></span><p>Su producto y su factura quedan asociados a su nombre.</p></article>
+        <article class="glass perk"><span class="ic" data-icon="shield"></span><h3>Garantía ágil</h3><span class="rule"></span><p>Con sus datos registrados, agilizamos diagnósticos y visitas técnicas.</p></article>
+        <article class="glass perk"><span class="ic" data-icon="star"></span><h3>Atención preferente</h3><span class="rule"></span><p>Novedades de la colección y un servicio más personalizado.</p></article>
+      </div>
+      <div class="glass terms" id="terminos">
+        <h3>Condiciones</h3>
+        <ul>
+          <li>El registro se realiza con la factura de compra.</li>
+          <li>Puede adjuntar hasta tres facturas si compró en tiendas o fechas distintas.</li>
+          <li>Garantía desde la fecha de compra: hornos, encimeras y topes, 2 años; campanas extractoras, 1 año. Si registra 2 productos o más, la garantía de cada uno se duplica.</li>
+          <li>Aplica a productos Mystic Italy adquiridos en distribuidores autorizados.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec gut form-zone" id="registro" style="padding-top:0">
+    <span class="pat" aria-hidden="true"></span>
+    <div class="wrap">
+      <form id="f" class="glass form" novalidate>
+        <div class="form-head">
+          <div><p class="eyebrow">Formulario</p><h2>Únase al club</h2></div>
+          <p class="req"><b>*</b> Campos obligatorios</p>
+        </div>
+
+        <fieldset>
+          <legend>Datos personales <small>1 / 3</small></legend>
+          <div class="grid">
+            <div class="field"><label class="lbl" for="nombre">Nombre y apellido <b>*</b></label><input id="nombre" name="nombre" required autocomplete="name" placeholder="Ana Rodríguez"></div>
+            <div class="field"><label class="lbl" for="email">Correo electrónico <b>*</b></label><input id="email" name="email" type="email" required autocomplete="email" placeholder="correo@ejemplo.com"></div>
+            <div class="field"><label class="lbl" for="celular">Celular <b>*</b></label><input id="celular" name="celular" type="tel" inputmode="tel" required autocomplete="tel" placeholder="6000-0000" pattern="[0-9+()\-\s]{7,20}"></div>
+            <div class="field"><label class="lbl" for="nac">Fecha de nacimiento <b>*</b></label><input id="nac" name="fecha_nacimiento" type="date" required min="1920-01-01"></div>
+            <div class="field"><label class="lbl" for="pais">País <b>*</b></label><select id="pais" name="pais" required data-options="paises"></select></div>
+            <div class="field"><label class="lbl" for="prov">Provincia <b>*</b></label><select id="prov" name="provincia" required></select></div>
+            <div class="field wide"><label class="lbl" for="dir">Ciudad y dirección <b>*</b></label><input id="dir" name="direccion" required autocomplete="street-address" placeholder="Ciudad, barrio, calle"></div>
+            <div class="field wide"><span class="lbl">Género <b>*</b></span><div class="chips" data-chips="genero" data-name="genero" data-type="radio"></div></div>
+            <div class="field wide"><span class="lbl">Estado civil <b>*</b></span><div class="chips" data-chips="estadoCivil" data-name="estado_civil" data-type="radio"></div></div>
+            <div class="field wide"><span class="lbl">Tipo de vivienda <b>*</b></span><div class="chips" data-chips="vivienda" data-name="tipo_vivienda" data-type="radio"></div></div>
+            <div class="field wide"><span class="lbl">Red social que más utiliza <b>*</b></span><div class="chips" data-chips="redes" data-name="red_social" data-type="radio"></div></div>
+            <div class="field wide"><span class="lbl">¿Cómo prefiere ser contactado? <b>*</b></span><div class="chips" data-chips="contacto" data-name="contacto" data-type="checkbox"></div><span class="hint">Puede elegir varios.</span></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Su compra <small>2 / 3</small></legend>
+          <div class="grid">
+            <div class="field"><label class="lbl" for="tienda">¿En qué tienda compró? <b>*</b></label><select id="tienda" name="tienda" required></select></div>
+            <div class="field" id="sucursal-wrap" hidden><label class="lbl" for="sucursal">Sucursal <b>*</b></label><select id="sucursal" name="sucursal"></select></div>
+            <div class="field" id="tienda-otra-wrap" hidden><label class="lbl" for="tienda-otra">Nombre de la tienda <b>*</b></label><input id="tienda-otra" name="tienda_otra" placeholder="Nombre de la tienda"></div>
+            <div class="field"><label class="lbl" for="fcompra">Fecha de compra <b>*</b></label><input id="fcompra" name="fecha_compra" type="date" required min="2020-01-01"></div>
+            <div class="field wide"><label class="lbl" for="marca">¿Qué marca utilizaba antes?</label><input id="marca" name="marca_anterior" placeholder="Opcional"></div>
+            <div class="field wide"><span class="lbl">¿Cuántos productos va a registrar? <b>*</b></span><div class="chips" data-cantidad></div><span class="hint">Con 2 productos o más, la garantía de cada uno se duplica.</span></div>
+            <div class="field wide" data-productos data-clase-label="lbl" data-marca-req="b"></div>
+            <div class="field wide"><span class="lbl">¿Dónde conoció la marca? <b>*</b></span><div class="chips" data-chips="comoConocio" data-name="como_conocio" data-type="radio"></div></div>
+            <div class="field wide"><span class="lbl">¿Visitó alguna página web antes de comprar? <b>*</b></span><div class="chips" data-chips="sino" data-name="visito_web" data-type="radio"></div></div>
+            <div class="field wide" id="pagWrap" hidden><label class="lbl" for="pagina">¿Qué página visitó? <b>*</b></label><input id="pagina" name="pagina_visitada" placeholder="Ej. sitio de la tienda, Instagram de Mystic Italy…"></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Facturas <small>3 / 3</small></legend>
+          <div class="drops">
+            <label class="drop"><input id="fac1" type="file" name="factura1" accept="image/*,application/pdf" required><span class="ic" data-icon="up"></span><span class="t">Foto de su factura <b style="color:var(--cream)">*</b></span><span class="m">JPG, PNG o PDF · máx. 10 MB</span></label>
+            <label class="drop"><input id="fac2" type="file" name="factura2" accept="image/*,application/pdf"><span class="ic" data-icon="up"></span><span class="t">Factura adicional</span><span class="m">JPG, PNG o PDF · máx. 10 MB</span></label>
+            <label class="drop"><input id="fac3" type="file" name="factura3" accept="image/*,application/pdf"><span class="ic" data-icon="up"></span><span class="t">Factura adicional</span><span class="m">JPG, PNG o PDF · máx. 10 MB</span></label>
+          </div>
+          <p class="hint">Si compró en tiendas o fechas distintas, adjunte cada factura por separado.</p>
+        </fieldset>
+
+        <input type="text" name="empresa_web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <label class="consent" for="acepta"><input id="acepta" type="checkbox" name="acepta"><span>Sí, acepto los <a href="#terminos">términos y condiciones</a> y el tratamiento de mis datos para fines de servicio y garantía.</span></label>
+
+        <div style="display:grid;gap:12px">
+          <button class="btn p submit" type="submit">Enviar registro</button>
+          <p class="msg" id="msg" role="alert"></p>
+          <p class="tag" data-demo hidden>Vista previa · los envíos no se guardan</p>
+        </div>
+      </form>
+
+      <div id="done" class="glass done" hidden aria-live="polite">
+        <span class="pat" aria-hidden="true"></span>
+        <span class="seal" data-icon="check"></span>
+        <h2>¡Bienvenido a Mystic Club!</h2>
+        <p>Recibimos su registro. Nuestro equipo lo contactará por el medio que eligió.</p>
+        <p class="small" data-demo hidden>En esta vista previa el registro no se guardó.</p>
+        <button class="btn" type="button" id="again">Volver al formulario</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="support gut" id="soporte">
+    <span class="pat" aria-hidden="true"></span>
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Atención al cliente</p>
+        <h2>CONTÁCTENOS</h2>
+        <p class="who">MYSTIC</p>
+        <p class="intro">¿Necesita presentar un reclamo? Nuestro equipo de atención al cliente está listo para ayudarle.</p>
+      </div>
+      <div>
+        <p class="sup-lead">Para cualquier reclamo, comuníquese con MYSTIC a través de nuestros canales de atención al cliente:</p>
+        <div class="sup">
+          <div class="glass c">
+            <span class="ic" data-icon="mail"></span>
+            <h3>Correo electrónico</h3><span class="rule"></span>
+            <span class="v" id="mail">sac@mysticlatinoamerica.com</span>
+            <button class="copy" type="button" id="copyMail">Copiar correo</button>
+          </div>
+          <a class="glass c" href="https://wa.me/50763146220" target="_blank" rel="noreferrer">
+            <span class="ic" data-icon="chat"></span>
+            <h3>WhatsApp</h3><span class="rule"></span>
+            <span class="v big">6314-6220</span>
+            <span class="s">(solo chats)</span>
+          </a>
+          <div class="glass c wide">
+            <span class="ic" data-icon="clock"></span>
+            <h3>Horario de atención</h3><span class="rule"></span>
+            <div class="hours">
+              <div><span class="v">Lunes a viernes</span><span class="s">8:00 a.m. – 5:00 p.m.</span></div>
+              <div><span class="v">Sábados</span><span class="s">8:00 a.m. – 12:00 p.m.</span></div>
+            </div>
+          </div>
+          <a class="help-bar" href="https://wa.me/50763146220" target="_blank" rel="noreferrer">Estamos para ayudarle</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="gut">
+  <div class="wrap">
+    <img src="img/logo-mystic-italy.webp" alt="Mystic Italy · lujo redefinido" width="1000" height="381" loading="lazy">
+    <span>© 2026 Mystic Italy · Latinoamérica</span>
+  </div>
+</footer>
+
+<script src="catalogo.js"></script>
+<script src="registro.js"></script>
+<script>
+(function () {
+  var OPC = {
+    paises: Object.keys(window.MysticCatalogo.regiones),
+    genero: ["Hombre","Mujer","Prefiero no decir"],
+    estadoCivil: ["Soltero/a","Casado/a","Unión libre","Otro"],
+    vivienda: ["Casa","Apartamento"],
+    redes: ["Instagram","Facebook","TikTok","X / Twitter","Ninguna"],
+    contacto: ["Llamada","Correo electrónico","WhatsApp"],
+    productos: window.MysticCatalogo.productos,
+    lineas: ["Essenza","Armonía","Luce","No estoy seguro"],
+    comoConocio: ["Instagram","Facebook","Internet","En la tienda","Recomendación","Arquitecto / diseñador","Otro"],
+    sino: ["Sí","No"]
+  };
+  var A = 'width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+  var IC = {
+    mail: '<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/>',
+    chat: '<path d="M12 4c4.7 0 8 2.9 8 6.6s-3.3 6.6-8 6.6c-.9 0-1.8-.1-2.6-.3L5 20l1-3.7C4.8 15 4 13 4 10.6 4 6.9 7.3 4 12 4Z"/>',
+    clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+    receipt: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+    shield: '<path d="M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/>',
+    star: '<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9L12 3.5Z"/>',
+    user: '<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/>',
+    bag: '<path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>',
+    up: '<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>',
+    check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>'
+  };
+  function icon(el, n) { el.innerHTML = '<svg ' + A + '>' + IC[n] + '</svg>'; }
+  document.querySelectorAll("[data-icon]").forEach(function (el) { icon(el, el.dataset.icon); });
+
+  document.querySelectorAll("[data-options]").forEach(function (sel) {
+    OPC[sel.dataset.options].forEach(function (o) { var op = document.createElement("option"); op.textContent = o; sel.appendChild(op); });
+  });
+  document.querySelectorAll("[data-chips]").forEach(function (box) {
+    var name = box.dataset.name, type = box.dataset.type;
+    box.setAttribute("role", type === "radio" ? "radiogroup" : "group");
+    OPC[box.dataset.chips].forEach(function (o, i) {
+      var l = document.createElement("label"); l.className = "chip";
+      l.innerHTML = '<input type="' + type + '" name="' + name + '" id="c-' + name + '-' + i + '"><span></span>';
+      l.querySelector("input").value = o; l.querySelector("span").textContent = o;
+      box.appendChild(l);
+    });
+  });
+
+  var hoy = new Date();
+  document.getElementById("fcompra").max = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  document.getElementById("nac").max = new Date(hoy.getFullYear() - 18, hoy.getMonth(), hoy.getDate()).toISOString().slice(0, 10);
+
+  var f = document.getElementById("f"), msg = document.getElementById("msg"), done = document.getElementById("done");
+  var pagWrap = document.getElementById("pagWrap"), pagina = document.getElementById("pagina");
+  var BLANK = "JPG, PNG o PDF · máx. 10 MB";
+
+  f.addEventListener("change", function (e) {
+    var t = e.target;
+    t.classList.remove("bad");
+    var box = t.closest(".chips"); if (box) box.classList.remove("bad");
+    if (t.name === "visito_web") { var si = t.value === "Sí"; pagWrap.hidden = !si; pagina.required = si; }
+    if (t.type === "file") {
+      var d = t.closest(".drop"), file = t.files && t.files[0];
+      d.classList.remove("bad"); d.classList.toggle("on", !!file);
+      icon(d.querySelector(".ic"), file ? "check" : "up");
+      d.querySelector(".m").textContent = file ? file.name : BLANK;
+    }
+  });
+
+  function fail(text, el, mark) {
+    msg.textContent = text;
+    if (mark) mark.classList.add("bad");
+    if (el) { el.focus({ preventScroll: true }); el.scrollIntoView({ behavior: "smooth", block: "center" }); }
+  }
+  var groups = { genero: "su género", estado_civil: "su estado civil", tipo_vivienda: "su tipo de vivienda", red_social: "la red social que más utiliza", contacto: "cómo prefiere ser contactado", cantidad: "cuántos productos va a registrar", como_conocio: "dónde conoció la marca", visito_web: "si visitó una página web" };
+
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    msg.textContent = "";
+    var els = f.querySelectorAll("input:not([type=radio]):not([type=checkbox]), select");
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (el.type === "file") {
+        if (el.required && !el.files.length) return fail("Adjunte la foto de su factura.", el, el.closest(".drop"));
+        if (el.files[0] && el.files[0].size > 10485760) return fail('"' + el.files[0].name + '" supera 10 MB.', el, el.closest(".drop"));
+        continue;
+      }
+      if (!el.checkValidity()) {
+        var lab = f.querySelector('label[for="' + el.id + '"]');
+        var n = lab ? lab.textContent.replace("*", "").trim().toLowerCase() : "este campo";
+        return fail((el.validity.valueMissing ? "Complete " : "Revise el formato de ") + n + ".", el, el);
+      }
+    }
+    for (var k in groups) {
+      if (!f.querySelector('input[name="' + k + '"]:checked')) {
+        var first = f.querySelector('input[name="' + k + '"]');
+        return fail("Indique " + groups[k] + ".", first, first.closest(".chips"));
+      }
+    }
+    var ac = document.getElementById("acepta");
+    if (!ac.checked) return fail("Debe aceptar los términos y condiciones para continuar.", ac);
+    var btn = f.querySelector('[type=submit]'), txt = btn.textContent;
+    btn.disabled = true; btn.textContent = "Enviando…";
+    window.MysticRegistro.enviar(f).then(function () {
+      f.hidden = true; done.hidden = false;
+      done.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, function (err) { fail(err.message || "No pudimos enviar su registro. Intente de nuevo."); }).then(function () { btn.disabled = false; btn.textContent = txt; });
+  });
+
+  document.getElementById("again").addEventListener("click", function () {
+    f.reset(); pagWrap.hidden = true; pagina.required = false;
+    f.querySelectorAll(".drop").forEach(function (d) { d.classList.remove("on", "bad"); icon(d.querySelector(".ic"), "up"); d.querySelector(".m").textContent = BLANK; });
+    done.hidden = true; f.hidden = false;
+    f.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  var cb = document.getElementById("copyMail");
+  cb.addEventListener("click", function () {
+    var node = document.getElementById("mail");
+    function sel() { var r = document.createRange(); r.selectNodeContents(node); var s = getSelection(); s.removeAllRanges(); s.addRange(r); cb.textContent = "Seleccionado: use Ctrl+C"; }
+    try { navigator.clipboard.writeText(node.textContent).then(function () { cb.textContent = "Copiado"; setTimeout(function () { cb.textContent = "Copiar correo"; }, 1800); }, sel); } catch (err) { sel(); }
+  });
+})();
+</script>

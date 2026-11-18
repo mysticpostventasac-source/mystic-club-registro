@@ -1,0 +1,446 @@
+{
+  "_nota": "Fuente única de categorías, modelos (con su foto), meses de garantía, tiendas con sus sucursales y regiones. La usan el servidor y las 3 páginas (scripts/build-paginas.mjs genera public/catalogo.js). Fotos en public/img/productos.",
+  "categorias": {
+    "Horno a gas": {
+      "meses": 24,
+      "modelos": [
+        {
+          "codigo": "MI-EHOG60",
+          "linea": "Essenza",
+          "img": "img/productos/mi-ehog60-3.webp"
+        },
+        {
+          "codigo": "MI-EHOG76",
+          "linea": "Essenza",
+          "img": "img/productos/mi-ehog60-3.webp"
+        },
+        {
+          "codigo": "MI-EHOG90",
+          "linea": "Essenza",
+          "img": "img/productos/mi-ehog60-3.webp"
+        },
+        {
+          "codigo": "MI-AHOG60",
+          "linea": "Armonía",
+          "img": "img/productos/mi-ahog60-3.webp"
+        },
+        {
+          "codigo": "MI-AHOG76",
+          "linea": "Armonía",
+          "img": "img/productos/mi-ahog60-3.webp"
+        },
+        {
+          "codigo": "MI-AHOG90",
+          "linea": "Armonía",
+          "img": "img/productos/mi-ahog60-3.webp"
+        }
+      ]
+    },
+    "Horno eléctrico": {
+      "meses": 24,
+      "modelos": [
+        {
+          "codigo": "MI-EHOE60",
+          "linea": "Essenza",
+          "img": "img/productos/mi-ehoe60-2.webp"
+        },
+        {
+          "codigo": "MI-EHOE76",
+          "linea": "Essenza",
+          "img": "img/productos/mi-ehoe60-2.webp"
+        },
+        {
+          "codigo": "MI-AHOE60",
+          "linea": "Armonía",
+          "img": "img/productos/mi-ahoe60-3.webp"
+        },
+        {
+          "codigo": "MI-AHOE76",
+          "linea": "Armonía",
+          "img": "img/productos/mi-ahoe60-3.webp"
+        },
+        {
+          "codigo": "MI-AHOE90",
+          "linea": "Armonía",
+          "img": "img/productos/mi-ahoe60-3.webp"
+        }
+      ]
+    },
+    "Encimera o tope": {
+      "meses": 24,
+      "modelos": [
+        {
+          "codigo": "MI-LSTG576",
+          "linea": "Luce",
+          "tipo": "A gas",
+          "img": "img/productos/mi-lstg576.webp"
+        },
+        {
+          "codigo": "MI-LSTG590",
+          "linea": "Luce",
+          "tipo": "A gas",
+          "img": "img/productos/mi-lstg590.webp"
+        },
+        {
+          "codigo": "MI-ESTG4",
+          "linea": "Essenza",
+          "tipo": "A gas",
+          "img": "img/productos/mi-estg4.webp"
+        },
+        {
+          "codigo": "MI-ESTG576",
+          "linea": "Essenza",
+          "tipo": "A gas",
+          "img": "img/productos/mi-estg576.webp"
+        },
+        {
+          "codigo": "MI-ESTG590",
+          "linea": "Essenza",
+          "tipo": "A gas",
+          "img": "img/productos/mi-estg590.webp"
+        },
+        {
+          "codigo": "MI-ESTE230",
+          "linea": "Essenza",
+          "tipo": "Vitrocerámica",
+          "img": "img/productos/mi-este230.webp"
+        },
+        {
+          "codigo": "MI-ESTE460",
+          "linea": "Essenza",
+          "tipo": "Vitrocerámica",
+          "img": "img/productos/mi-este460.webp"
+        },
+        {
+          "codigo": "MI-ESTE476",
+          "linea": "Essenza",
+          "tipo": "Vitrocerámica",
+          "img": "img/productos/mi-este476.webp"
+        },
+        {
+          "codigo": "MI-ESTEG590",
+          "linea": "Essenza",
+          "tipo": "Vitrocerámica",
+          "img": "img/productos/mi-esteg590.webp"
+        },
+        {
+          "codigo": "MI-ESTEH230",
+          "linea": "Essenza",
+          "tipo": "Vitrocerámica híbrida",
+          "img": "img/productos/mi-esteh230.webp"
+        },
+        {
+          "codigo": "MI-ESTEH460",
+          "linea": "Essenza",
+          "tipo": "Vitrocerámica híbrida",
+          "img": "img/productos/mi-esteh460.webp"
+        },
+        {
+          "codigo": "MI-ESTEH576",
+          "linea": "Essenza",
+          "tipo": "Vitrocerámica híbrida",
+          "img": "img/productos/mi-esteh576.webp"
+        },
+        {
+          "codigo": "MI-ESTEH590",
+          "linea": "Essenza",
+          "tipo": "Vitrocerámica híbrida",
+          "img": "img/productos/mi-esteh590.webp"
+        },
+        {
+          "codigo": "MI-ASTG576",
+          "linea": "Armonía",
+          "tipo": "A gas",
+          "img": "img/productos/mi-astg576.webp"
+        },
+        {
+          "codigo": "MI-ASTG590",
+          "linea": "Armonía",
+          "tipo": "A gas",
+          "img": "img/productos/mi-astg590.webp"
+        }
+      ]
+    },
+    "Campana extractora": {
+      "meses": 12,
+      "modelos": [
+        {
+          "codigo": "MI-LCMI75B",
+          "linea": "Luce",
+          "img": "img/productos/mi-lcmi75b-2.webp"
+        },
+        {
+          "codigo": "MI-LCMI90B",
+          "linea": "Luce",
+          "img": "img/productos/mi-lcmi75b-2.webp"
+        },
+        {
+          "codigo": "MI-LCMRE60B",
+          "linea": "Luce",
+          "img": "img/productos/mi-lcmre60b-3.webp"
+        },
+        {
+          "codigo": "MI-LCMRE75B",
+          "linea": "Luce",
+          "img": "img/productos/mi-lcmre60b-3.webp"
+        },
+        {
+          "codigo": "MI-LCMRE90B",
+          "linea": "Luce",
+          "img": "img/productos/mi-lcmre60b-3.webp"
+        },
+        {
+          "codigo": "MI-LCMTINV75B",
+          "linea": "Luce",
+          "img": "img/productos/mi-lcmtinv75b-2.webp"
+        },
+        {
+          "codigo": "MI-LCMTINV90B",
+          "linea": "Luce",
+          "img": "img/productos/mi-lcmtinv75b-2.webp"
+        },
+        {
+          "codigo": "MI-ECMBM60B",
+          "linea": "Essenza",
+          "img": "img/productos/mi-ecmbm60b-3.webp"
+        },
+        {
+          "codigo": "MI-ECMBM60SS",
+          "linea": "Essenza",
+          "img": "img/productos/mi-ecmbm60ss.webp"
+        },
+        {
+          "codigo": "MI-ECMBM75B",
+          "linea": "Essenza",
+          "img": "img/productos/mi-ecmbm60b-3.webp"
+        },
+        {
+          "codigo": "MI-ECMBM75SS",
+          "linea": "Essenza",
+          "img": "img/productos/mi-ecmbm60ss-3.webp"
+        },
+        {
+          "codigo": "MI-ECMBM90B",
+          "linea": "Essenza",
+          "img": "img/productos/mi-ecmbm60b-3.webp"
+        },
+        {
+          "codigo": "MI-ECMBM90SS",
+          "linea": "Essenza",
+          "img": "img/productos/mi-ecmbm60ss-3.webp"
+        },
+        {
+          "codigo": "MI-ECMBMG76B",
+          "linea": "Essenza",
+          "img": "img/productos/mi-ecmbmg76b-2.webp"
+        },
+        {
+          "codigo": "MI-ECMBMG76SS",
+          "linea": "Essenza",
+          "img": "img/productos/mi-ecmbmg76ss-2.webp"
+        },
+        {
+          "codigo": "MI-ECMBMG90B",
+          "linea": "Essenza",
+          "img": "img/productos/mi-ecmbmg76b-2.webp"
+        },
+        {
+          "codigo": "MI-ECMBMG90SS",
+          "linea": "Essenza",
+          "img": "img/productos/mi-ecmbmg76ss-2.webp"
+        },
+        {
+          "codigo": "MI-ECMBT60B",
+          "linea": "Essenza",
+          "img": "img/productos/mi-ecmbt60b-3.webp"
+        },
+        {
+          "codigo": "MI-ECMBT60SS",
+          "linea": "Essenza",
+          "img": "img/productos/mi-ecmbt60ss-3.webp"
+        },
+        {
+          "codigo": "MI-ECMBT75B",
+          "linea": "Essenza",
+          "img": "img/productos/mi-ecmbt60b-3.webp"
+        },
+        {
+          "codigo": "MI-ECMBT75SS",
+          "linea": "Essenza",
+          "img": "img/productos/mi-ecmbt60ss-3.webp"
+        },
+        {
+          "codigo": "MI-ECMBT90B",
+          "linea": "Essenza",
+          "img": "img/productos/mi-ecmbt60b-3.webp"
+        },
+        {
+          "codigo": "MI-ECMBT90SS",
+          "linea": "Essenza",
+          "img": "img/productos/mi-ecmbt60ss-3.webp"
+        },
+        {
+          "codigo": "MI-ACMBGINVT76B",
+          "linea": "Armonía",
+          "img": "img/productos/mi-acmbginvt76b-2.webp"
+        },
+        {
+          "codigo": "MI-ACMBGINVT90B",
+          "linea": "Armonía",
+          "img": "img/productos/mi-acmbginvt76b-2.webp"
+        },
+        {
+          "codigo": "MI-ACMBGTINVT76SS",
+          "linea": "Armonía",
+          "img": "img/productos/mi-acmbgtinvt76ss-2.webp"
+        },
+        {
+          "codigo": "MI-ACMBGTINVT90SS",
+          "linea": "Armonía",
+          "img": "img/productos/mi-acmbgtinvt76ss-2.webp"
+        },
+        {
+          "codigo": "MI-ACMT75B",
+          "linea": "Armonía",
+          "img": "img/productos/mi-acmt75b-2.webp"
+        },
+        {
+          "codigo": "MI-ACMT75SS",
+          "linea": "Armonía",
+          "img": "img/productos/mi-acmt75ss-2.webp"
+        },
+        {
+          "codigo": "MI-ACMT90B",
+          "linea": "Armonía",
+          "img": "img/productos/mi-acmt75b-2.webp"
+        },
+        {
+          "codigo": "MI-ACMT90SS",
+          "linea": "Armonía",
+          "img": "img/productos/mi-acmt75ss-2.webp"
+        }
+      ]
+    }
+  },
+  "tiendas": {
+    "Rodelag": {
+      "pais": "Panamá",
+      "fuente": "rodelag.com/pages/sucursales-1 (consulta 28/10/2026)",
+      "sucursales": [
+        {
+          "provincia": "Chiriquí",
+          "nombre": "David"
+        },
+        {
+          "provincia": "Coclé",
+          "nombre": "Penonomé"
+        },
+        {
+          "provincia": "Colón",
+          "nombre": "Cativá"
+        },
+        {
+          "provincia": "Herrera",
+          "nombre": "Chitré"
+        },
+        {
+          "provincia": "Panamá",
+          "nombre": "Albrook Mall"
+        },
+        {
+          "provincia": "Panamá",
+          "nombre": "Brisas del Golf"
+        },
+        {
+          "provincia": "Panamá",
+          "nombre": "Calle 50"
+        },
+        {
+          "provincia": "Panamá",
+          "nombre": "Los Pueblos"
+        },
+        {
+          "provincia": "Panamá",
+          "nombre": "Metromall"
+        },
+        {
+          "provincia": "Panamá",
+          "nombre": "Nuevo Tocumen"
+        },
+        {
+          "provincia": "Panamá",
+          "nombre": "San Miguelito"
+        },
+        {
+          "provincia": "Panamá",
+          "nombre": "Transístmica"
+        },
+        {
+          "provincia": "Panamá Oeste",
+          "nombre": "La Chorrera"
+        },
+        {
+          "provincia": "Panamá Oeste",
+          "nombre": "Las Anclas Mall"
+        },
+        {
+          "provincia": "Panamá Oeste",
+          "nombre": "Westland Mall"
+        },
+        {
+          "provincia": "Veraguas",
+          "nombre": "Santiago"
+        }
+      ]
+    }
+  },
+  "regiones": {
+    "Panamá": {
+      "etiqueta": "Provincia",
+      "celular": "6000-0000",
+      "lista": [
+        "Bocas del Toro",
+        "Chiriquí",
+        "Coclé",
+        "Colón",
+        "Darién",
+        "Herrera",
+        "Los Santos",
+        "Panamá",
+        "Panamá Oeste",
+        "Veraguas"
+      ]
+    },
+    "Venezuela": {
+      "etiqueta": "Estado",
+      "celular": "0414-000-0000",
+      "lista": [
+        "Amazonas",
+        "Anzoátegui",
+        "Apure",
+        "Aragua",
+        "Barinas",
+        "Bolívar",
+        "Carabobo",
+        "Cojedes",
+        "Delta Amacuro",
+        "Distrito Capital",
+        "Falcón",
+        "Guárico",
+        "La Guaira",
+        "Lara",
+        "Mérida",
+        "Miranda",
+        "Monagas",
+        "Nueva Esparta",
+        "Portuguesa",
+        "Sucre",
+        "Táchira",
+        "Trujillo",
+        "Yaracuy",
+        "Zulia",
+        "Dependencias Federales"
+      ]
+    }
+  }
+}

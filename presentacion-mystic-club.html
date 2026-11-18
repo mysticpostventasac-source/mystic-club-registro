@@ -1,0 +1,547 @@
+<title>Mystic Club · Avance de Proyecto</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root {
+  --bg: #efe9df;
+  --fg: #2a2520;
+  --accent: #8b6f47;
+  --surface: #ffffff;
+  --border: #d9cfc1;
+  --text-light: #6b5d50;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1a1815;
+    --fg: #f5e6d0;
+    --accent: #c4a87f;
+    --surface: #2a2520;
+    --border: #3d3530;
+    --text-light: #a89f95;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #1a1815;
+  --fg: #f5e6d0;
+  --accent: #c4a87f;
+  --surface: #2a2520;
+  --border: #3d3530;
+  --text-light: #a89f95;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  margin: 0;
+  line-height: 1.6;
+}
+
+h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 2rem 0 1rem;
+  text-wrap: balance;
+  color: var(--fg);
+}
+
+h2 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin: 2.5rem 0 1rem;
+  color: var(--accent);
+  text-wrap: balance;
+}
+
+h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 1.5rem 0 0.75rem;
+  color: var(--fg);
+}
+
+p {
+  max-width: 65ch;
+  margin: 0 0 1rem;
+  color: var(--text-light);
+}
+
+.header {
+  text-align: center;
+  padding-block: 3rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 2rem;
+}
+
+.logo {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  color: var(--text-light);
+  font-size: 1.1rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin: 2rem 0;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.card h3 {
+  margin-top: 0;
+  color: var(--accent);
+}
+
+.stat {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 0.25rem;
+}
+
+.stat-label {
+  color: var(--text-light);
+  font-size: 0.95rem;
+}
+
+.features {
+  display: grid;
+  gap: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.feature {
+  display: flex;
+  gap: 1rem;
+}
+
+.feature-icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  background: var(--accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--bg);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.feature-text {
+  flex: 1;
+}
+
+.feature-text strong {
+  color: var(--fg);
+}
+
+.feature-text p {
+  margin: 0.25rem 0 0;
+}
+
+.screenshot-section {
+  margin: 2.5rem 0;
+  padding: 1.5rem;
+  background: var(--surface);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.screenshot {
+  width: 100%;
+  max-width: 500px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  margin: 1rem 0;
+}
+
+.tech-stack {
+  background: var(--surface);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+  margin: 2rem 0;
+}
+
+.tech-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.tech-item {
+  padding: 0.75rem;
+  background: var(--bg);
+  border-radius: 8px;
+  border-left: 3px solid var(--accent);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.cta-button {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--bg);
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  margin: 1rem 0;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.cta-button:hover {
+  opacity: 0.9;
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin: 2rem 0;
+}
+
+.timeline-item {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.timeline-marker {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  background: var(--accent);
+  border-radius: 50%;
+  margin-top: 0.4rem;
+}
+
+.timeline-content h4 {
+  margin: 0 0 0.25rem;
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.timeline-content p {
+  margin: 0;
+  color: var(--text-light);
+  font-size: 0.95rem;
+}
+
+.badge {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--bg);
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-right: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.status-complete {
+  border-left: 4px solid #2d7a3d;
+  padding-left: 1rem;
+  margin: 1rem 0;
+}
+
+.status-complete p {
+  margin: 0;
+  color: var(--text-light);
+}
+</style>
+
+<div class="header">
+  <div class="logo">mystic ITALY</div>
+  <h1>Mystic Club · Registro de Compra</h1>
+  <p class="subtitle">Presentación de Avance · Versión 3</p>
+</div>
+
+<main style="max-width: 1000px; margin: 0 auto; padding-block: 2rem">
+
+<section>
+  <h2>Resumen Ejecutivo</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="stat">3</div>
+      <div class="stat-label">Diseños Completados</div>
+      <p>Versiones v1, v2 y v3 listos para presentación</p>
+    </div>
+    <div class="card">
+      <div class="stat">100%</div>
+      <div class="stat-label">Funcionalidad</div>
+      <p>Formulario completo, validaciones y lógica de garantía</p>
+    </div>
+    <div class="card">
+      <div class="stat">2</div>
+      <div class="stat-label">Países</div>
+      <p>Panamá y Venezuela con provincias/estados dinámicos</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Características Principales</h2>
+  <div class="features">
+    <div class="feature">
+      <div class="feature-icon">✓</div>
+      <div class="feature-text">
+        <strong>Diseño Profesional con Patrón Mystic</strong>
+        <p>Logo oficial, patrón de pétalos y paleta de marca aplicados con efecto vidrio</p>
+      </div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">✓</div>
+      <div class="feature-text">
+        <strong>Selección Dinámica de Productos</strong>
+        <p>Los clientes eligen cantidad (1-5), tipo y modelo. Cada producto muestra su foto en tiempo real</p>
+      </div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">✓</div>
+      <div class="feature-text">
+        <strong>Lógica de Garantía Inteligente</strong>
+        <p>Hornos y encimeras: 2 años. Campana: 1 año. Con 2+ productos, se duplica cada garantía</p>
+      </div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">✓</div>
+      <div class="feature-text">
+        <strong>Tienda y Sucursales</strong>
+        <p>Integración con Rodelag (16 sucursales por provincia) u "Otra tienda" personalizada</p>
+      </div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">✓</div>
+      <div class="feature-text">
+        <strong>Validación Completa</strong>
+        <p>Campos requeridos, formato email/celular, fechas, cargas de facturas (JPG, PNG, PDF)</p>
+      </div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">✓</div>
+      <div class="feature-text">
+        <strong>Respaldo en Excel Automático</strong>
+        <p>Garantías con fórmulas de vencimiento, Registros por cliente, Excel diario + historial</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screenshot-section">
+  <h2>Vistas Principales de la Aplicación</h2>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin: 2rem 0">
+    <div style="background: var(--bg); border: 2px dashed var(--border); border-radius: 8px; padding: 1.5rem; text-align: center">
+      <div style="font-size: 3rem; margin-bottom: 1rem">🎯</div>
+      <h4 style="margin: 0 0 0.5rem; color: var(--accent)">Header Principal</h4>
+      <p style="margin: 0; color: var(--text-light); font-size: 0.9rem">Logo Mystic Italy + Patrón de pétalos + Botón "REGISTRAR COMPRA"</p>
+    </div>
+    <div style="background: var(--bg); border: 2px dashed var(--border); border-radius: 8px; padding: 1.5rem; text-align: center">
+      <div style="font-size: 3rem; margin-bottom: 1rem">👤</div>
+      <h4 style="margin: 0 0 0.5rem; color: var(--accent)">Datos Personales</h4>
+      <p style="margin: 0; color: var(--text-light); font-size: 0.9rem">Nombre, correo, celular, fechas, género, vivienda, red social</p>
+    </div>
+    <div style="background: var(--bg); border: 2px dashed var(--border); border-radius: 8px; padding: 1.5rem; text-align: center">
+      <div style="font-size: 3rem; margin-bottom: 1rem">🌍</div>
+      <h4 style="margin: 0 0 0.5rem; color: var(--accent)">País y Provincia</h4>
+      <p style="margin: 0; color: var(--text-light); font-size: 0.9rem">Dropdown dinámico: Panamá (10 provincias) o Venezuela (25 estados)</p>
+    </div>
+    <div style="background: var(--bg); border: 2px dashed var(--border); border-radius: 8px; padding: 1.5rem; text-align: center">
+      <div style="font-size: 3rem; margin-bottom: 1rem">🎁</div>
+      <h4 style="margin: 0 0 0.5rem; color: var(--accent)">Beneficios del Club</h4>
+      <p style="margin: 0; color: var(--text-light); font-size: 0.9rem">Garantía Activa, Asistencia Prioritaria, Membership Premium</p>
+    </div>
+    <div style="background: var(--bg); border: 2px dashed var(--border); border-radius: 8px; padding: 1.5rem; text-align: center">
+      <div style="font-size: 3rem; margin-bottom: 1rem">🛒</div>
+      <h4 style="margin: 0 0 0.5rem; color: var(--accent)">Productos</h4>
+      <p style="margin: 0; color: var(--text-light); font-size: 0.9rem">Cantidad, tipo, modelo con foto, línea (Luce/Essenza/Armonía)</p>
+    </div>
+    <div style="background: var(--bg); border: 2px dashed var(--border); border-radius: 8px; padding: 1.5rem; text-align: center">
+      <div style="font-size: 3rem; margin-bottom: 1rem">📄</div>
+      <h4 style="margin: 0 0 0.5rem; color: var(--accent)">Facturas</h4>
+      <p style="margin: 0; color: var(--text-light); font-size: 0.9rem">Hasta 3 archivos JPG/PNG/PDF, máx. 10 MB por archivo</p>
+    </div>
+  </div>
+
+  <div style="margin-top: 2rem; padding: 1.5rem; background: var(--surface); border-radius: 8px; border-left: 4px solid var(--accent)">
+    <h3 style="margin-top: 0; color: var(--accent)">✨ Características Visuales</h3>
+    <ul style="margin: 0; padding-left: 1.25rem; color: var(--text-light)">
+      <li>Fondo con patrón de pétalos (marca Mystic)</li>
+      <li>Efecto vidrio (glass morphism) en secciones principales</li>
+      <li>Paleta de colores: crema (#EFE9DF), café oscuro (#2A2520), dorado (#8B6F47)</li>
+      <li>Responsive: optimizado para desktop, tablet y móvil</li>
+      <li>Transiciones suaves y animaciones (sin exceso)</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Formulario · Estructura Completa</h2>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-marker"></div>
+      <div class="timeline-content">
+        <h4>Paso 1: Datos Personales</h4>
+        <p>Nombre, correo, celular, fecha de nacimiento, género, estado civil, vivienda, red social, cómo conoció la marca</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-marker"></div>
+      <div class="timeline-content">
+        <h4>Paso 2: Compra y Productos</h4>
+        <p>País (Panamá/Venezuela), Provincia/Estado, Tienda (Rodelag/Otra), Fecha de compra, Cantidad de productos (1-5)</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-marker"></div>
+      <div class="timeline-content">
+        <h4>Paso 3: Productos Detallados</h4>
+        <p>Para cada producto: Tipo (Horno a gas, Eléctrico, Encimera, Campana), Modelo (con foto), Facturas (hasta 3 archivos)</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-marker"></div>
+      <div class="timeline-content">
+        <h4>Finalización</h4>
+        <p>Aceptar condiciones, envío, respaldo de datos, notificación al cliente y equipo de instalaciones</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Stack Tecnológico</h2>
+  <div class="tech-stack">
+    <h3>Frontend & Deploy</h3>
+    <div class="tech-list">
+      <div class="tech-item">Next.js 15</div>
+      <div class="tech-item">Vercel</div>
+      <div class="tech-item">HTML/CSS/JS Puro</div>
+      <div class="tech-item">Responsive Design</div>
+    </div>
+
+    <h3>Backend & Datos</h3>
+    <div class="tech-list">
+      <div class="tech-item">Supabase</div>
+      <div class="tech-item">PostgreSQL</div>
+      <div class="tech-item">Storage (Facturas)</div>
+      <div class="tech-item">ExcelJS</div>
+    </div>
+
+    <h3>Comunicación</h3>
+    <div class="tech-list">
+      <div class="tech-item">Nodemailer</div>
+      <div class="tech-item">SMTP (O365/Gmail)</div>
+      <div class="tech-item">Email Branded</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Flujo de Datos Completo</h2>
+  <div class="status-complete">
+    <h3>1. Cliente Llena el Formulario</h3>
+    <p>✓ Validaciones en tiempo real (requeridos, formatos, límites de archivo)</p>
+    <p>✓ Imágenes optimizadas automáticamente (máx. 4 MB total)</p>
+  </div>
+
+  <div class="status-complete">
+    <h3>2. Servidor Recibe y Procesa</h3>
+    <p>✓ Sube facturas al bucket privado `facturas`</p>
+    <p>✓ Calcula garantía desde fecha de compra (base + duplicada si 2+ productos)</p>
+    <p>✓ Guarda registro con todos los detalles y garantías en JSONB</p>
+  </div>
+
+  <div class="status-complete">
+    <h3>3. Respaldo en Excel</h3>
+    <p>✓ Hoja "Garantías": una fila por producto con fórmulas (Días restantes, Estado)</p>
+    <p>✓ Hoja "Registros": todos los datos del cliente</p>
+    <p>✓ Archivos: `registros-mystic-club.xlsx` + historial diario</p>
+  </div>
+
+  <div class="status-complete">
+    <h3>4. Notificaciones por Email</h3>
+    <p>✓ Al cliente: "Hemos recibido tu registro, nos contactaremos para instalar"</p>
+    <p>✓ Al equipo: detalles, facturas adjuntas, Excel actualizado</p>
+  </div>
+</section>
+
+<section>
+  <h2>Detalles de Garantía</h2>
+  <div class="card">
+    <h3>Reglas de Garantía Implementadas</h3>
+    <ul style="margin: 0; padding-left: 1.25rem; color: var(--text-light)">
+      <li><strong>Hornos a gas / Eléctricos:</strong> 2 años desde compra</li>
+      <li><strong>Encimeras o topes:</strong> 2 años desde compra</li>
+      <li><strong>Campanas extractoras:</strong> 1 año desde compra</li>
+      <li><strong>Duplicación:</strong> Si registra 2 o más productos, cada uno se duplica</li>
+      <li><strong>Excel automático:</strong> Columnas "Días restantes" y "Estado" se recalculan al abrir</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Próximos Pasos para Go-Live</h2>
+  <div class="features">
+    <div class="feature">
+      <div class="feature-icon">1</div>
+      <div class="feature-text">
+        <strong>Configurar Supabase</strong>
+        <p>Crear proyecto, ejecutar schema.sql, copiar URL y service_role key</p>
+      </div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">2</div>
+      <div class="feature-text">
+        <strong>Configurar SMTP</strong>
+        <p>Buzón: instalacionesmysticitaly@mysticlatinoamerica.com (Microsoft 365 o Google Workspace)</p>
+      </div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">3</div>
+      <div class="feature-text">
+        <strong>Deploy a Vercel</strong>
+        <p>GitHub → Vercel, variables de entorno, dominio personalizado</p>
+      </div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">4</div>
+      <div class="feature-text">
+        <strong>Términos Legales</strong>
+        <p>Reemplazar condiciones de ejemplo con texto legal definitivo</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="text-align: center; padding: 3rem 0; border-top: 1px solid var(--border); margin-top: 3rem">
+  <h2>¿Listo para Desplegar?</h2>
+  <p>Las 3 versiones están completas y funcionando. Elige la que prefiera la gerencia y haremos el deploy a Vercel en minutos.</p>
+  <button class="cta-button">Comenzar Deploy a Vercel</button>
+</section>
+
+</main>
