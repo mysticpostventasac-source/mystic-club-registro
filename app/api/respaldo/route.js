@@ -1,7 +1,7 @@
 import { timingSafeEqual } from "node:crypto";
 import { generarExcel } from "@/lib/server/excel";
 import { hoyISO } from "@/lib/server/fechas";
-import { supabaseAdmin, todosLosRegistros } from "@/lib/server/supabase";
+import { obtenerTodos } from "@/lib/server/postgres";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -24,7 +24,8 @@ export async function GET(req) {
     return new Response("Acceso restringido", { status: 401, headers: { "WWW-Authenticate": 'Basic realm="Mystic Club"' } });
   }
   try {
-    const buffer = await generarExcel(await todosLosRegistros(supabaseAdmin()));
+    const filas = await obtenerTodos();
+    const buffer = await generarExcel(filas);
     return new Response(buffer, {
       headers: {
         "Content-Type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
