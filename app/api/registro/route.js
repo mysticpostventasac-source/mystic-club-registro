@@ -11,34 +11,44 @@ export const maxDuration = 60;
 const responder = (status, body) => Response.json(body, { status });
 
 export async function POST(req) {
-  console.log("=== INICIO POST /api/registro ===");
+  console.log("1. INICIO POST /api/registro");
 
   let fd;
   try {
+    console.log("2. Leyendo FormData...");
     fd = await req.formData();
-    console.log("FormData leído exitosamente");
+    console.log("3. OK FormData leido");
   } catch (e) {
-    console.error("Error leyendo FormData:", e);
-    return responder(400, { ok: false, error: "No pudimos leer el formulario. Intente de nuevo." });
+    console.error("3. FAIL FormData:", String(e));
+    return responder(400, { ok: false, error: "No pudimos leer el formulario." });
   }
 
-  // Campo trampa: los bots lo llenan, las personas no lo ven.
   if (fd.get("empresa_web")) return responder(200, { ok: true });
 
-  const { datos, archivos, error } = leerRegistro(fd);
+  console.log("4. Llamando leerRegistro...");
+  let datos, archivos, error;
+  try {
+    const res = leerRegistro(fd);
+    datos = res.datos;
+    archivos = res.archivos;
+    error = res.error;
+    console.log("5. OK leerRegistro completado");
+  } catch (e) {
+    console.error("5. FAIL leerRegistro:", String(e));
+    return responder(500, { ok: false, error: "Error en validacion." });
+  }
+
   if (error) {
-    console.error("Error en leerRegistro:", error);
+    console.error("6. FAIL validacion:", error);
     return responder(400, { ok: false, error });
   }
 
-  console.log("Datos recibidos:", { id: datos.id, nombre: datos.nombre, email: datos.email });
-
+  console.log("6. OK Datos OK. Generando UUID...");
   const id = randomUUID();
   const garantia = calcularGarantias(datos.fecha_compra, datos.productos, datos.modelos);
 
-  // 1. Guardar en Vercel Postgres
+  console.log("7. Guardando en Postgres...");
   try {
-    console.log("Intentando guardar registro en Postgres...");
     const registroData = {
       id,
       nombre: datos.nombre,
@@ -66,31 +76,31 @@ export async function POST(req) {
       pagina: datos.pagina_visitada || null,
     };
 
-    console.log("Datos para Postgres:", JSON.stringify(registroData).substring(0, 200));
-
+    console.log("7b. Llamando guardarRegistro...");
     await guardarRegistro(registroData);
-    console.log("✓ Registro guardado en Postgres:", id);
+    console.log("8. OK Registro guardado en Postgres");
   } catch (eDb) {
-    console.error("✗ Error guardando en Postgres:", eDb.message || eDb);
-    return responder(500, { ok: false, error: "No pudimos guardar su registro. Intente de nuevo." });
+    console.error("8. FAIL Postgres:", String(eDb));
+    return responder(500, { ok: false, error: "Error Postgres." });
   }
 
-  // 2. Generar Excel de respaldo (opcional, se envía en correo interno)
+  console.log("9. Generando Excel...");
   let excel = null;
   try {
     excel = await actualizarRespaldo();
-    console.log("Excel de respaldo generado");
+    console.log("10. OK Excel generado");
   } catch (e) {
-    console.error("Error generando Excel:", e);
+    console.error("10. WARN Excel:", String(e));
   }
 
-  // 3. Enviar correos. Si fallan, el registro ya quedó guardado: se informa en los logs.
+  console.log("11. Enviando correos...");
   const [cli, int] = await Promise.allSettled([
     correoCliente(datos, garantia),
     correoInterno(datos, { id, garantia, archivos, excel }),
   ]);
-  if (cli.status === "rejected") console.error("Correo al cliente:", cli.reason);
-  if (int.status === "rejected") console.error("Correo interno:", int.reason);
+  if (cli.status === "rejected") console.error("WARN Correo cliente:", String(cli.reason));
+  if (int.status === "rejected") console.error("WARN Correo interno:", String(int.reason));
 
+  console.log("12. FIN - Devolviendo OK");
   return responder(200, { ok: true, correo: cli.status === "fulfilled" });
 }
