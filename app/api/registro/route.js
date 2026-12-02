@@ -11,10 +11,14 @@ export const maxDuration = 60;
 const responder = (status, body) => Response.json(body, { status });
 
 export async function POST(req) {
+  console.log("=== INICIO POST /api/registro ===");
+
   let fd;
   try {
     fd = await req.formData();
-  } catch {
+    console.log("FormData leído exitosamente");
+  } catch (e) {
+    console.error("Error leyendo FormData:", e);
     return responder(400, { ok: false, error: "No pudimos leer el formulario. Intente de nuevo." });
   }
 
@@ -22,24 +26,52 @@ export async function POST(req) {
   if (fd.get("empresa_web")) return responder(200, { ok: true });
 
   const { datos, archivos, error } = leerRegistro(fd);
-  if (error) return responder(400, { ok: false, error });
+  if (error) {
+    console.error("Error en leerRegistro:", error);
+    return responder(400, { ok: false, error });
+  }
+
+  console.log("Datos recibidos:", { id: datos.id, nombre: datos.nombre, email: datos.email });
 
   const id = randomUUID();
   const garantia = calcularGarantias(datos.fecha_compra, datos.productos, datos.modelos);
 
   // 1. Guardar en Vercel Postgres
   try {
-    await guardarRegistro({
+    console.log("Intentando guardar registro en Postgres...");
+    const registroData = {
       id,
-      ...datos,
-      rango_edad: rangoEdad(datos.fecha_nacimiento),
+      nombre: datos.nombre,
+      email: datos.email,
+      celular: datos.celular || null,
+      pais: datos.pais || null,
+      provincia: datos.provincia || null,
+      direccion: datos.direccion || null,
+      tienda: datos.tienda || null,
+      sucursal: datos.sucursal || null,
+      fecha_compra: datos.fecha_compra || null,
+      productos: Array.isArray(datos.productos) ? datos.productos.join(", ") : datos.productos,
+      linea: datos.linea || null,
       doble: garantia.doble ? 1 : 0,
-      garantias: garantia.items,
-      acepta_terminos: 1,
-    });
-    console.log("Registro guardado en Postgres:", id);
+      garantias: JSON.stringify(garantia.items),
+      contacto: Array.isArray(datos.contacto_preferido) ? datos.contacto_preferido.join(", ") : datos.contacto_preferido,
+      fecha_nacimiento: datos.fecha_nacimiento || null,
+      rango_edad: rangoEdad(datos.fecha_nacimiento),
+      genero: datos.genero || null,
+      civil: datos.estado_civil || null,
+      vivienda: datos.tipo_vivienda || null,
+      red: datos.red_social || null,
+      conocio: datos.como_conocio || null,
+      marca: datos.marca_anterior || null,
+      pagina: datos.pagina_visitada || null,
+    };
+
+    console.log("Datos para Postgres:", JSON.stringify(registroData).substring(0, 200));
+
+    await guardarRegistro(registroData);
+    console.log("✓ Registro guardado en Postgres:", id);
   } catch (eDb) {
-    console.error("Error guardando en Postgres:", eDb);
+    console.error("✗ Error guardando en Postgres:", eDb.message || eDb);
     return responder(500, { ok: false, error: "No pudimos guardar su registro. Intente de nuevo." });
   }
 
